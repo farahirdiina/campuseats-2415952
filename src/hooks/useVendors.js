@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import useCart from "./useCart";
+import { subscribeToVendors } from "../services/vendors.js";
 
 export default function useVendors() {
   const [vendors, setVendors] = useState([]);
@@ -10,44 +11,19 @@ export default function useVendors() {
   const { setSelectedVendorId } = useCart();
 
   useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadVendors() {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const res = await fetch("/api/vendors.json", {
-          signal: controller.signal,
-        });
-
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-
-        const data = await res.json();
-
+    setLoading(true);
+    setError(null);
+    const unsubscribe = subscribeToVendors(
+      (data) => {
         setVendors(data);
-        setSelectedVendorId(data[0]?.id ?? null);
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          setError(err.message);
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      }
-    }
-
-    loadVendors();
-
-    return () => controller.abort();
+        setLoading(false);
+      },
+      (err) => {
+        setError(err.message);
+        setLoading(false);
+      },
+    );
+    return unsubscribe; // stop listening when the component unmounts
   }, [reloadKey]);
-
-  function reload() {
-    setReloadKey((k) => k + 1);
-  }
-
-  return { vendors, loading, error, reload };
+  return { vendors, loading, error, reload: () => setReloadKey((k) => k + 1) };
 }

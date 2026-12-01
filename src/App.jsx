@@ -10,6 +10,8 @@ import NotFoundPage from "./pages/NotFoundPage.jsx";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import SeedPage from "./pages/SeedPage.jsx";
+import.meta.env.DEV;
 
 function App() {
   return (
@@ -21,6 +23,7 @@ function App() {
               <Route index element={<HomePage />} />
               <Route path="vendor/:id" element={<VendorPage />} />
               <Route path="login" element={<LoginPage />} />
+              <Route path="seed" element={<SeedPage />} />
               <Route path="register" element={<RegisterPage />} />
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />

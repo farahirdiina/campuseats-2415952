@@ -4,16 +4,18 @@ import useLocalStorage from "../hooks/useLocalStorage.js";
 
 export default function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage("cart", []);
-  const [orders, setOrders] = useLocalStorage("orders", []);
   const [lastOrder, setLastOrder] = useState(null);
   const [view, setView] = useState("cart");
   const [selectedVendorId, setSelectedVendorId] = useState(null);
 
+  // Calculate total quantity of items in cart
   const cartCount = cart.reduce((sum, line) => sum + line.qty, 0);
 
+  // Calculate total price
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0);
 
-  function handleAddToCart(item) {
+  // Add item to cart
+  function addToCart(item) {
     setCart((prev) => {
       const existing = prev.find((line) => line.item.id === item.id);
 
@@ -27,7 +29,8 @@ export default function CartProvider({ children }) {
     });
   }
 
-  function handleChangeQty(itemId, delta) {
+  // Change item quantity
+  function changeQty(itemId, delta) {
     setCart((prev) =>
       prev
         .map((line) =>
@@ -37,38 +40,35 @@ export default function CartProvider({ children }) {
     );
   }
 
-  function handleRemove(itemId) {
+  // Remove item from cart
+  function removeFromCart(itemId) {
     setCart((prev) => prev.filter((line) => line.item.id !== itemId));
   }
 
-  function handlePlaceOrder(details) {
-    const newOrder = {
-      ...details,
-      items: [...cart],
-      total,
-    };
-
-    setOrders((prev) => [...prev, newOrder]);
-    setLastOrder(newOrder);
+  // Clear entire cart
+  function clearCart() {
     setCart([]);
-    setView("done");
   }
 
+  // Values shared with other components
   const value = {
     cart,
-    orders,
-    setOrders,
     lastOrder,
     cartCount,
     total,
+
     selectedVendorId,
     setSelectedVendorId,
+
     view,
     setView,
-    handleAddToCart,
-    handleChangeQty,
-    handleRemove,
-    handlePlaceOrder,
+
+    addToCart,
+    changeQty,
+    removeFromCart,
+    clearCart,
+
+    setLastOrder,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

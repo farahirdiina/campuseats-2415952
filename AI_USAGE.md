@@ -84,3 +84,38 @@ Tool(s): Claude
 ## Week 5 - AI Usage
 
 - None
+
+## Week 6
+
+- What I asked for:
+  I asked for help connecting my CampusEats project to Firebase Firestore, including setting up the database, moving vendor and menu data from the JSON file, using `onSnapshot` for live updates, and creating a function to seed demo data.
+
+- What I kept, changed or rejected, and why:
+  Kept `subscribeToVendors`, `subscribeToVendor` and `subscribeToMenu` because they listen for changes in Firestore and update the app automatically. I also kept `seedDemoData` to upload my existing vendor and menu data into the database.
+
+- What I asked for:
+  I asked for help creating the `useVendor` hook to retrieve vendor details and menu items, handle loading and errors, and clean up subscriptions when leaving the page.
+
+- What I kept, changed or rejected, and why:
+  Kept both Firestore subscriptions to retrieve the selected vendor and its menu. I also kept the cleanup functions to stop listening when the user leaves the page.
+
+- What I asked for:
+  I asked for help connecting the ordering system to Firestore, including placing orders, retrieving a student's orders, receiving live updates, changing pickup times and cancelling orders.
+
+- What I kept, changed or rejected, and why:
+  Kept `writeBatch` to save orders, `onSnapshot` to display updated orders automatically, `updateDoc` to change pickup times, and `deleteDoc` to cancel orders.
+
+- What I asked for:  
+  I asked for help fixing errors when connecting the cart and order pages to Firestore, especially the Add to Cart error and the missing `OrderStatus` component.
+
+- What I kept, changed or rejected, and why:
+  Renamed the functions in `CartProvider` to match the names expected by the components, fixing the Add to Cart error. I also added the missing `OrderStatus` import so order statuses could be displayed correctly.
+
+- One thing the AI got wrong and how I fixed it:
+  The initial suggestion focused on `MenuList`, but I found the actual problem was the function names in `CartProvider` and corrected them.
+
+- What I asked for:
+  I asked for help implementing my sorting feature for menu items by price and popularity, and understanding how it works with menu data stored in Firestore.
+
+- What I kept, changed or rejected, and why:
+  Kept the `sortMenu()` function to arrange items by price or rating. The sorting is applied to the menu data received from Firestore before displaying it on the vendor page.

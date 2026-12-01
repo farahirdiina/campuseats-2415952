@@ -80,6 +80,16 @@ body {
   padding: 1rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
+/* Make all menu cards the same height */
+.menu-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card .btn {
+  margin-top: auto;
+}
 .card h2,
 .card h3 {
   margin: 0 0 0.25rem;
@@ -181,6 +191,7 @@ button.card:hover {
   color: var(--green);
   font-size: 0.75rem;
   font-weight: 600;
+  align-self: flex-start;
 }
 
 /* Week 3 additions */
@@ -576,4 +587,35 @@ a.card:hover {
 }
 .vendor-card .status {
   margin-top: 0.5rem;
+}
+.status-steps {
+  display: flex;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  flex-wrap: wrap;
+}
+.status-steps li {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #eef0f3;
+  font-size: 0.8rem;
+}
+.status-steps li.done {
+  background: var(--green);
+  color: #fff;
+}
+.order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+.order-actions input {
+  width: auto;
+}
+.btn-small {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
 }
