@@ -119,3 +119,21 @@ Tool(s): Claude
 
 - What I kept, changed or rejected, and why:
   Kept the `sortMenu()` function to arrange items by price or rating. The sorting is applied to the menu data received from Firestore before displaying it on the vendor page.
+
+## Week 7
+
+- What I asked for: I asked for help fixing the role-based navigation links in the Header component so that students, vendors and administrators would see the appropriate links.
+
+- What I kept, changed or rejected, and why: I kept the role-based conditions using the user's role from useAuth(). This allows vendors to access the dashboard, administrators to access the admin page, and students to access the Become a Vendor page. I also checked that the links were placed inside the Header component and navigation section.
+
+- What I asked for: I asked for help completing the RoleRoute component to restrict access to pages based on the user's role.
+
+- What I kept, changed or rejected, and why: I completed the condition using roles.includes(role) to check whether the current user's role is allowed to access the page. If the role is not permitted, an access message is displayed. I learned how this component works with React Router to control access to different pages.
+
+- What I asked for: I asked for help completing the vendor order management feature, particularly the logic for moving an order to its next status.
+
+- What I kept, changed or rejected, and why: I used STATUSES.indexOf(order.status) + 1 to identify the next status in the order process. The vendor can then update the order using updateOrderStatus(). I also used a condition to display the update button only when another status is available.
+
+- What I asked for: I asked for help completing the Firestore security rules, especially the rules for creating, updating and deleting orders.
+
+- What I kept, changed or rejected, and why: I used the suggested rules to restrict access based on the user's role and ownership of the order. Students can only manage their own orders, while vendors can access orders associated with their stalls. I also learned that Firestore security rules provide actual database protection, whereas frontend route restrictions mainly control what users can access through the interface.
