@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { CartContext } from "./cart-context.js";
 import useLocalStorage from "../hooks/useLocalStorage.js";
 
@@ -14,62 +14,73 @@ export default function CartProvider({ children }) {
   // Calculate total price
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0);
 
-  // Add item to cart
-  function addToCart(item) {
-    setCart((prev) => {
-      const existing = prev.find((line) => line.item.id === item.id);
+  const addToCart = useCallback(
+    (item) => {
+      setCart((prev) => {
+        const existing = prev.find((line) => line.item.id === item.id);
 
-      if (existing) {
-        return prev.map((line) =>
-          line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line,
-        );
-      }
+        if (existing) {
+          return prev.map((line) =>
+            line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line,
+          );
+        }
 
-      return [...prev, { item, qty: 1 }];
-    });
-  }
+        return [...prev, { item, qty: 1 }];
+      });
+    },
+    [setCart],
+  );
 
   // Change item quantity
-  function changeQty(itemId, delta) {
-    setCart((prev) =>
-      prev
-        .map((line) =>
-          line.item.id === itemId ? { ...line, qty: line.qty + delta } : line,
-        )
-        .filter((line) => line.qty > 0),
-    );
-  }
+  const changeQty = useCallback(
+    (itemId, delta) => {
+      setCart((prev) =>
+        prev
+          .map((line) =>
+            line.item.id === itemId ? { ...line, qty: line.qty + delta } : line,
+          )
+          .filter((line) => line.qty > 0),
+      );
+    },
+    [setCart],
+  );
 
   // Remove item from cart
-  function removeFromCart(itemId) {
-    setCart((prev) => prev.filter((line) => line.item.id !== itemId));
-  }
+  const removeFromCart = useCallback(
+    (itemId) => {
+      setCart((prev) => prev.filter((line) => line.item.id !== itemId));
+    },
+    [setCart],
+  );
 
   // Clear entire cart
-  function clearCart() {
+  const clearCart = useCallback(() => {
     setCart([]);
-  }
+  }, [setCart]);
 
   // Values shared with other components
-  const value = {
-    cart,
-    lastOrder,
-    cartCount,
-    total,
+  const value = useMemo(
+    () => ({
+      cart,
+      lastOrder,
+      cartCount,
+      total,
 
-    selectedVendorId,
-    setSelectedVendorId,
+      selectedVendorId,
+      setSelectedVendorId,
 
-    view,
-    setView,
+      view,
+      setView,
 
-    addToCart,
-    changeQty,
-    removeFromCart,
-    clearCart,
+      addToCart,
+      changeQty,
+      removeFromCart,
+      clearCart,
 
-    setLastOrder,
-  };
+      setLastOrder,
+    }),
+    [cart, addToCart, changeQty, removeFromCart, clearCart],
+  );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

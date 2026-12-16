@@ -47,7 +47,7 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
   Changed + to onChangeQty(item.id, 1), the total to (item.price \* qty).toFixed(2).
 - One thing the AI got wrong and how I fixed it:
 
-## Week 4 – AI Usage
+## Week 4
 
 Tool(s): Claude
 
@@ -137,3 +137,33 @@ Tool(s): Claude
 - What I asked for: I asked for help completing the Firestore security rules, especially the rules for creating, updating and deleting orders.
 
 - What I kept, changed or rejected, and why: I used the suggested rules to restrict access based on the user's role and ownership of the order. Students can only manage their own orders, while vendors can access orders associated with their stalls. I also learned that Firestore security rules provide actual database protection, whereas frontend route restrictions mainly control what users can access through the interface.
+
+## Week 8
+
+- What I asked for:
+  I followed the lab instructions and asked AI to explain how useCallback, useMemo and React.memo work and how they help reduce unnecessary re-renders.
+
+- What I kept, changed or rejected, and why:
+  I applied the concepts to CartProvider.jsx and MenuItemCard.jsx, using them to optimise my cart functions, context value and menu item component.
+
+- What I asked for:
+  I asked AI to explain the concept of lazy loading, how React.lazy and Suspense work together, and what are the changes that it makes.
+
+- What I kept, changed or rejected, and why:
+  I followed the lab instructions to implement lazy loading for DashboardPage, AdminPage and SeedPage in App.jsx, and added Suspense in Layout.jsx to handle the loading state. I checked the build output to confirm that separate chunks were generated.
+
+- What I asked for:
+  I asked AI to help me in writing test cases for my personal sorting feature.
+
+- What I kept, changed or rejected, and why:
+  I followed the lab requirements to create tests for checkout validation, MenuItemCard, ProtectedRoute and my sorting feature. I also tested sorting by price and popularity, including different cases to check that it worked correctly.
+
+- What I asked for:
+  What I asked for:
+  I asked AI to help me understand and fix errors when running npm run test:run, as some test files initially failed.
+
+- What I kept, changed or rejected, and why:
+  AI helped me to check whether the setup file existed at the correct path. I discovered that I had misspelled setupTests.js as setup test.js, so I corrected the file name. After that, all 13 tests passed successfully.
+
+- One thing the AI got wrong and how I fixed it:
+  The initial suggestions did not immediately identify the filename mistake. AI guided me on what to inspect, and I found and corrected the typo myself.
